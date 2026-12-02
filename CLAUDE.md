@@ -322,6 +322,15 @@ undyed **resist dots**, and the **pallav** border band (`ajrakBorder`).
   in production while working in dev. Build it with
   `new URL(path, document.baseURI).href`. Caught only by checking the live
   sites for 404s. Harness: `.test-tools/playwright/site-shots.mjs`.
+  Each live card has an opener (Feather Noir: a feather burst as the black
+  cover lifts; Queen of Hearts: a dealt card that flips to the couple's ace
+  and grows into the page; Love Letters: a wax seal that pops, a flap that
+  opens, a letter that rises) and a two-column layout from 760px. Scroll
+  reveals start only after the cover goes. Two traps from that pass: a
+  pulsing button is never "stable" to Playwright, so the opener harness
+  (`opener-shots.mjs`) force-clicks; and a custom property set on a child
+  (`.album { --cw }`) beats the same property set on its parent in a media
+  query, so the wide layout must reset it on the child.
 
 ### Mobile spacing
 
