@@ -16,6 +16,10 @@ the motif kit.
 | Nastaliq (Lahore calligraphy) | `projects/nastaliq-lahore-wedding` | `--base=./` | yes |
 | Botanical (English–Desi walled garden) | `projects/botanical-garden-wedding` | `--base=./` | yes |
 | Mehak & Ghayoor baraat (client) | `projects/mehak-ghayoor-baraat` | `--base=./` | yes |
+| Wine Line (western, local only) | `projects/wine-line-invitation` | `--base=./` | yes |
+| Feather Noir (western) | `projects/feather-noir-invitation` | `--base=./` | yes |
+| Queen of Hearts (western) | `projects/queen-of-hearts-invitation` | `--base=./` | yes |
+| Love Letters (western) | `projects/love-letters-invitation` | `--base=./` | yes |
 
 **Site seven onward gets its own couple**, not Noor & Zayn, and the set should
 mix Pakistani names with international ones. The six above keep the shared
@@ -299,6 +303,25 @@ undyed **resist dots**, and the **pallav** border band (`ajrakBorder`).
   From the compass-and-rule build, still worth knowing: **never select SVG
   strokes with `[pathLength]`**. Chrome matches it but does not restyle the
   strokes when an ancestor class changes, so lines stayed hidden.
+
+- **Western set** — four one-column cards rebuilt from reference boards the
+  user supplied, all placeholder couples and details, none using the motif
+  kit. **Wine Line** (Leo & Ayesha) stays local. **Feather Noir**
+  (Charlotte & Theodore), **Queen of Hearts** (Poppy & Jack) and **Love
+  Letters** (Eleanor & Samuel) are live at
+  `https://hermes129.github.io/<project-dir>/`. Images are Higgsfield
+  generations, masters in `art-masters/` prefixed `wl-`, `fn-`, `qh-`,
+  `ll-`; feathers, red ink drawings and the wax seal are cut to transparency
+  by luminance or red channel in sharp. Where the references show the couple,
+  the cards use hands, objects and handwriting instead. Check generated scenes
+  for **background people** too: one bouquet had a crowd of guests behind it
+  and was re-rolled, a café shot was cropped to lose a diner's face.
+  **A relative `url()` inside a CSS custom property resolves against the
+  stylesheet that uses it**, which in the build sits in `assets/`, so an
+  image set from script as `url("./assets/x")` 404s as `assets/assets/x`
+  in production while working in dev. Build it with
+  `new URL(path, document.baseURI).href`. Caught only by checking the live
+  sites for 404s. Harness: `.test-tools/playwright/site-shots.mjs`.
 
 ### Mobile spacing
 
